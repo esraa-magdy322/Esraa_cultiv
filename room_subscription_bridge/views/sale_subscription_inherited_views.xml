@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+<!-- Inherit Form View to Modify it -->
+<record id="sale_subscription_inherited_views" model="ir.ui.view">
+    <field name="name">sale.subscription.inherited.views3</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale_subscription.sale_subscription_order_view_form"/>
+    <field name="arch" type="xml">
+
+        <xpath expr="//button[@name='action_cancel']" position="after">
+            <!-- Add your fields or attributes here -->
+            <button name="%(room_subscription_bridge.assign_room_wizard_action)d" type="action" string="Assign Room" invisible="not is_subscription"/>
+        </xpath>
+
+    </field>
+</record>
+    </data>
+</odoo>

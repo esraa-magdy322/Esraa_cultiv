@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_xero_integration_form" model="ir.ui.view">
+        <field name="name">xero.integration.form</field>
+        <field name="model">xero.integration</field>
+        <field name="arch" type="xml">
+            <form string="Xero Integration Settings">
+
+                <header>
+
+                    <button name="get_access_token" string="Get Access Token" type="object" class="oe_highlight"/>
+                    <button name="get_invoices" string="Get Invoices" type="object" class="oe_highlight"/>
+                    <button name="get_payments" string="Get Payments" type="object" class="oe_highlight"/>
+                    <button name="get_journals" string="Get Journals" type="object" class="oe_highlight"/>
+                    <button name="create_analytic_accounts" string="Get Analytic Plans" type="object"/>
+                    <button name="import_manual_journals" string="Get Journal Entries" type="object"/>
+                    <button name="import_bank_transactions" string="Get Bank Transactions" type="object"/>
+                    <button name="create_bank_and_cash_journals" string="Create Bank and Cash Journals" type="object"/>
+                    <button name="refresh_access_token" type="object" string="Refresh Token"/>
+                    <button name="clear_logs" type="object" string="Clear Logs" confirm="Are you sure you want to clear the logs?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="open_logs"
+                                type="object"
+                                string="Logs"
+                                class="oe_stat_button"
+                                icon="fa-dot-circle-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text"><field name="import_log_count"/> Logs</span>
+                            </div>
+
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Authentication">
+                            <field name="import_log_ids" invisible="1"/>
+                            <field name="client_id"/>
+                            <field name="client_secret" password="True"/>
+                            <field name="scopes"/>
+                            <field name="redirect_uri"/>
+                            <field name="auth_url"/>
+                            <field name="state"/>
+                            <field name="access_token_url"/>
+                        </group>
+                        <group string="Token Information">
+                            <field name="refresh_token" password="True"/>
+                            <field name="access_token" password="True"/>
+                            <field name="tenant_id"/>
+                            <field name="page_size"/>
+                            <field name="current_page"/>
+                            <field name="invoices_type"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_xero_integration_tree" model="ir.ui.view">
+        <field name="name">xero.integration.tree</field>
+        <field name="model">xero.integration</field>
+        <field name="arch" type="xml">
+            <list string="Xero Integration Settings">
+                <field name="client_id"/>
+                <field name="tenant_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_xero_integration_search" model="ir.ui.view">
+        <field name="name">xero.integration.search</field>
+        <field name="model">xero.integration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="client_id"/>
+                <field name="tenant_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_xero_integration" model="ir.actions.act_window">
+        <field name="name">Xero Integration</field>
+        <field name="res_model">xero.integration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure Xero Integration
+            </p>
+            <p>
+                Set up the Xero API credentials to enable integration with your Xero account.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Tree View for Import Logs -->
+    <record id="view_xero_import_log_list" model="ir.ui.view">
+        <field name="name">xero.import.log.list</field>
+        <field name="model">xero.import.log</field>
+        <field name="arch" type="xml">
+            <list string="Import Logs" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="model"/>
+                <field name="state"/>
+                <field name="message"/>
+                <field name="res_id"/>
+                <button name="open_xero_import" type="object" string="Open Record" icon="fa-arrow-right" invisible="not res_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View for Import Logs -->
+    <record id="view_xero_import_log_search" model="ir.ui.view">
+        <field name="name">xero.import.log.search</field>
+        <field name="model">xero.import.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+
+                <field name="message"/>
+                <field name="state"/>
+                <filter string="Success" name="success" domain="[('state', '=', 'imported')]"/>
+                <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter string="Model" name="model" domain="[]" context="{'group_by':'model'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Import Logs -->
+    <record id="action_xero_import_log" model="ir.actions.act_window">
+        <field name="name">Import Logs</field>
+        <field name="res_model">xero.import.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No import logs found
+            </p>
+
+        </field>
+    </record>
+
+    <!-- Menu Item for Xero Integration -->
+    <menuitem id="menu_xero_integration"
+              name="Xero Integration"
+              parent="account.menu_finance_configuration"
+              action="action_xero_integration"
+              sequence="100"/>
+
+</odoo>

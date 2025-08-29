@@ -1,0 +1,82 @@
+<odoo>
+  <data>
+
+     List View
+    <record model="ir.ui.view" id="view_dashboard_list">
+      <field name="name">Dashboard List</field>
+      <field name="model">dasboard.dasboard</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+
+        </list>
+      </field>
+    </record>
+
+    <!-- Window Action for List/Form -->
+    <record model="ir.actions.act_window" id="action_dashboard_window">
+      <field name="name">Dashboard Window</field>
+      <field name="res_model">dasboard.dasboard</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- OWL Client Action -->
+    <record id="action_owl_to_do_list" model="ir.actions.client">
+      <field name="name">To Do List Owl</field>
+      <field name="tag">owl_dev.action_to_do_list_js</field>
+    </record>
+
+    <!-- Server Action -->
+    <record model="ir.actions.server" id="action_dashboard_server">
+      <field name="name">Dashboard Server</field>
+      <field name="model_id" ref="model_dasboard_dasboard"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_dashboard_pivot" model="ir.ui.view">
+      <field name="name">dashboard.pivot</field>
+      <field name="model">dasboard.dasboard</field>
+      <field name="arch" type="xml">
+        <pivot string="Custom Sales Pivot">
+                <field name="partner_id" type="row"/>
+          <field name="stop_datetime" type="col" interval="month"/>
+ <field name="duration_time" type="measure"/>
+        <field name="invoice_total" type="measure" operator="sum"/>
+    <field name="amount_paid" type="measure" operator="sum"/>
+    <field name="amount_due" type="measure" operator="sum"/>
+        </pivot>
+      </field>
+    </record>
+<record id="action_dashboard_pivot" model="ir.actions.act_window">
+    <field name="name">Custom Sales Pivot</field>
+    <field name="res_model">dasboard.dasboard</field>
+    <field name="view_mode">pivot,list</field>
+    <field name="view_id" ref="view_dashboard_pivot"/>
+</record>
+
+    <!-- Root Menu -->
+    <menuitem name="Dashboard" id="menu_dashboard_root"/>
+
+    <!-- Menu Categories -->
+    <menuitem name="Menu 1" id="menu_dashboard_1" parent="menu_dashboard_root"/>
+    <menuitem name="Menu 2" id="menu_dashboard_2" parent="menu_dashboard_root"
+              />
+
+    <!-- Submenus and Actions -->
+    <menuitem name="List" id="menu_dashboard_list" parent="menu_dashboard_1"
+              action="action_dashboard_pivot"/>
+    <menuitem name="Server to List" id="menu_dashboard_server" parent="menu_dashboard_2"
+              action="action_dashboard_server"/>
+    <menuitem name="OWL Component" id="menu_dashboard_owl" parent="menu_dashboard_2"
+              action="action_owl_to_do_list"/>
+
+  </data>
+</odoo>

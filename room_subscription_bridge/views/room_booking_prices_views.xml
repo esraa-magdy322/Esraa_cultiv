@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+
+
+    <!-- Tree View -->
+    <record id="view_room_booking_prices_tree" model="ir.ui.view">
+        <field name="name">room.booking.prices.tree</field>
+        <field name="model">room.booking.prices</field>
+        <field name="arch" type="xml">
+            <list string="Room Booking Prices" editable="bottom">
+                <field name="name"/>
+                <field name="from_minutes"/>
+                <field name="to_minutes"/>
+                <field name="price"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_room_booking_prices" model="ir.actions.act_window">
+        <field name="name">Room Booking Prices</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">room.booking.prices</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first room booking price!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_room_booking_prices"
+              parent="room.room_menu_root"
+              name="Room Booking Prices"
+              action="room_subscription_bridge.action_room_booking_prices"
+              sequence="99"/>
+</odoo>

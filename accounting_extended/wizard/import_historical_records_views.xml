@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="import_historical_records_view_form" model="ir.ui.view">
+        <field name="name">import.historical.records.view.form</field>
+        <field name="model">historical.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Historical">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_content" filename="file_name" required="1"/>
+                            <field name="start_batch_size" required="1" force_save="True" />
+
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="read_file" type="object" string="Create Journal Entries"/>
+                    <button name="create_bank_entries" type="object" string="Create Bank Entries"/>
+                    <button name="create_journal_items" type="object" string="Create Journal Items"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="import_historical_records_action" model="ir.actions.act_window">
+        <field name="name">Import Historical Records (Accounting)</field>
+        <field name="res_model">historical.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="context">{}</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem parent="account.menu_finance_entries" id="import_historical_records"
+              action="import_historical_records_action" sequence="99" name="Import Historical Records"
+              groups="base.group_erp_manager"/>
+</odoo>

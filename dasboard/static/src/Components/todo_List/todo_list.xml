@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl_dev.TodoList">
+        <div class="todo-list-container">
+            <h2>OWL DEV TODO LIST</h2>
+            <p t-esc="state.value"></p>
+
+        </div>
+    </t>
+</templates>

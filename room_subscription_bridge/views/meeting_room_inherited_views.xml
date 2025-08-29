@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="room_booking_inherited_view3" model="ir.ui.view">
+        <field name="name">room.booking.inherited.view3</field>
+        <field name="model">room.booking</field>
+        <field name="inherit_id" ref="room.room_booking_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='organizer_id']" position="after">
+                <!-- Add your fields or attributes here -->
+                <field name="partner_id" required="1"/>
+                <field name="subscription_id" invisible="not partner_id"/>
+                <field name="booking_request_by"/>
+                <field name="instructor_id"/>
+                <field name="room_capacity"/>
+                <field name="specific_requirements"/>
+                <field name="setup"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <div class="oe_button_box" name="room_button_box">
+                        <button name="create_invoice"
+                                type="object"
+                                string="Create Invoice"
+                                invisible="subscription_id"
+                                class="btn-primary"
+                        />
+                        <button name="checkout_room"
+                                type="object"
+                                string="Checkout"
+                                invisible="not name"
+                        />
+
+
+                    </div>
+                </header>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Inherit Form View to Modify it -->
+    <record id="room_room_inherited_views" model="ir.ui.view">
+        <field name="name">room.room.inherited.form.view</field>
+        <field name="model">room.room</field>
+        <field name="inherit_id" ref="room.room_room_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='room_background_image']" position="after">
+                <!-- Add your fields or attributes here -->
+                <field name="meeting_room_capacity"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>
